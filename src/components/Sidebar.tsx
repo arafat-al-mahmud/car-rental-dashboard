@@ -12,33 +12,12 @@ import MenuGroup from "./MenuGroup";
 import { MenuItem } from "./MenuItem";
 import Separator from "./Separator";
 
-const resolveMenuItem = ({
-  title,
-  icon,
-}: {
-  title: string;
-  icon: React.ReactNode;
-}) => {
-  const isActive = title === "Dashboard";
-  const backgroundColor = isActive ? "bg-blue-700" : "bg-black";
-  const activeIconColor = isActive ? "white" : "black";
-
-  return (
-    <MenuItem
-      title={title}
-      icon={icon}
-      isActive={isActive}
-      backgroundColor={backgroundColor}
-      activeIconColor={activeIconColor}
-    />
-  );
-};
-
 export default function Sidebar() {
   const defaultMenus = [
     {
       title: "Dashboard",
       icon: <DashboardIcon />,
+      isActive: true,
     },
     {
       title: "Drivers",
@@ -74,22 +53,31 @@ export default function Sidebar() {
   ];
 
   return (
-    <>
-      <div className="bg-black flex flex-col justify-between min-h-dvh w-1/6 px-8 py-[24px]">
-        <Logo />
+    <div className="bg-gray-900 flex flex-col h-screen w-72 min-w-72 max-w-80 px-6 py-6">
+      <Logo />
 
+      <div className="flex-1 flex flex-col gap-2 mt-8 overflow-y-auto">
         <MenuGroup>
-          {defaultMenus.map((dm) => resolveMenuItem({title: dm.title, icon: dm.icon}))}
+          {defaultMenus.map((menu, index) => (
+            <MenuItem
+              key={index}
+              title={menu.title}
+              icon={menu.icon}
+              isActive={menu.isActive}
+            />
+          ))}
         </MenuGroup>
 
         <Separator />
 
         <MenuGroup title="Report">
-          {reportingMenus.map((dm) => resolveMenuItem({title: dm.title, icon: dm.icon}))}
+          {reportingMenus.map((menu, index) => (
+            <MenuItem key={index} title={menu.title} icon={menu.icon} />
+          ))}
         </MenuGroup>
-
-        <Logout />
       </div>
-    </>
+
+      <Logout />
+    </div>
   );
 }

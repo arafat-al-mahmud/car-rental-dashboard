@@ -1,9 +1,12 @@
-import LogoutIcon from "./icons/LogoutIcon"
+import LogoutIcon from "./icons/LogoutIcon";
 
 export default function Logout() {
-    return (
-        <div className="bg-white/20 cursor-pointer font-sans flex gap-1 items-center bg-grey justify-center text-white py-2 px-3 rounded-sm  bottom-4 w-full">
-            <LogoutIcon /><button className="cursor-pointer">Logout</button>
-        </div>
-    )
+  return (
+    <div className="sticky bottom-0 bg-gray-900 pt-4">
+      <button className="w-full flex items-center gap-3 px-4 py-3 text-gray-300 hover:text-white hover:bg-gray-800/50 rounded-lg transition-all duration-200">
+        <LogoutIcon />
+        <span className="font-medium text-sm">Logout</span>
+      </button>
+    </div>
+  );
 }

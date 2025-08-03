@@ -1,11 +1,10 @@
 import LogoIcon from "./icons/LogoIcon"
 
-export default function Logo () {
-    return (
-        <>
-            <div className="text-white font-bold flex gap-2 w-full items-center py-[24px]">
-                <LogoIcon/><h3 className="text-3xl">CAR RENT</h3>
-            </div>
-        </>
-    )
+export default function Logo() {
+  return (
+    <div className="flex items-center gap-3 mb-8">
+      <LogoIcon />
+      <h1 className="text-2xl font-bold text-white">CAR RENT</h1>
+    </div>
+  );
 }

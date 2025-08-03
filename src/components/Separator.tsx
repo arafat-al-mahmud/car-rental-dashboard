@@ -1,5 +1,7 @@
 export default function Separator() {
     return (
-        <hr className="my-2 ml-4 border-gray-500"/>
-    )
+      <div className="my-4 mx-4">
+        <hr className="border-gray-700" />
+      </div>
+    );
 }

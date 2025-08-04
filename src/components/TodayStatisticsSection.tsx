@@ -17,39 +17,43 @@ export default function TodayStatisticsSection() {
         hour12: true,
       });
     return (
-        <div className="bg-amber-50
+      <div
+        className="
                 p-6
                 flex flex-col
                 gap-6
                 min-w-[320px]
                 h-fit
-                ">
-            {/* Header */}
-            <div>
-                <h2 className="text-xl font-medium  text-gray-700">
-                    Today's Statistics
-                </h2>
-                <p className="text-sm text-gray-500">
-                    {currentDate}, {currentTime}
-                </p>
-            </div>
-
-            {/* Statistics */}
-            <div className="flex flex-col gap-4">
-                {stats.map((stat) => (
-                    <StatCard key={stat.title}
-                        title={stat.title}
-                        amount={stat.amount}
-                        percentage={stat.percentage}
-                        comparison={stat.comparison}
-                        lastWeek={stat.lastWeek}
-                        positive={stat.positive}
-                    />
-                ))}
-            </div>
-
-            {/** Hired vs Cancel */}
-            <HireCancelCard />
+                "
+        style={{ background: "#F8F7F1" }}
+      >
+        {/* Header */}
+        <div>
+          <h2 className="text-xl font-medium  text-gray-700">
+            Today's Statistics
+          </h2>
+          <p className="text-sm text-gray-500">
+            {currentDate}, {currentTime}
+          </p>
         </div>
+
+        {/* Statistics */}
+        <div className="flex flex-col gap-4">
+          {stats.map((stat) => (
+            <StatCard
+              key={stat.title}
+              title={stat.title}
+              amount={stat.amount}
+              percentage={stat.percentage}
+              comparison={stat.comparison}
+              lastWeek={stat.lastWeek}
+              positive={stat.positive}
+            />
+          ))}
+        </div>
+
+        {/** Hired vs Cancel */}
+        <HireCancelCard />
+      </div>
     );
 }

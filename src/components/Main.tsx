@@ -1,4 +1,5 @@
 import CarAvailabilitySection from "./CarAvailabilitySection";
+import LiveCarStatusSection from "./LiveCarStatus";
 import TodayStatisticsSection from "./TodayStatisticsSection";
 import TopBar from "./TopBar";
 
@@ -14,6 +15,7 @@ export default function Main() {
         <div className="flex-1 flex flex-col gap-6 p-6">
           <TopBar />
           <CarAvailabilitySection />
+          <LiveCarStatusSection />
         </div>
       </div>
     </main>

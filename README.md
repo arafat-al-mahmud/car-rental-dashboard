@@ -2,6 +2,10 @@
 
 A modern, responsive car rental management dashboard built with React, TypeScript, and Tailwind CSS. This dashboard provides real-time insights into car availability, driver status, and rental statistics.
 
+## 📸 Screenshot
+
+![Car Rental Dashboard](screenshot.png)
+
 ## 🚀 How to Run the Project
 
 ### Prerequisites
